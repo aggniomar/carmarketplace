@@ -55,14 +55,7 @@ dotnet ef migrations add <Name>
 dotnet ef database update
 ```
 
-## Demo accounts
 
-| Role  | Email                 | Password    |
-|-------|-----------------------|-------------|
-| Admin | admin@carmarket.com   | `Admin123!` |
-| User  | user@test.com         | `User123!`  |
-
-These accounts exist only in the local database created on your machine. Change or remove them in `Data/DbSeeder.cs` before deploying anywhere.
 
 ## Project structure
 
