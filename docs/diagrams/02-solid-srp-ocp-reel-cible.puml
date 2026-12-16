@@ -1,0 +1,94 @@
+@startuml SOLID_SRP_OCP_Reel_et_Cible
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+title CarMarketplace — SRP (réalisé) et OCP (cible)
+
+package "État RÉEL (après refactorisation)" #E8F5E9 {
+
+  class CarsController {
+    «Présentation / HTTP»
+    -_context : ApplicationDbContext
+    -_userManager : UserManager
+    -_webHostEnvironment : IWebHostEnvironment
+    -_contractGenerator : IContractGeneratorService
+    --
+    +Create() / Edit() / Delete()
+    +BuyCar()
+    +DownloadContract()
+    ..délègue génération contrat..
+  }
+
+  interface IContractGeneratorService {
+    «Responsabilité unique : contrat»
+    +GenerateContractText(car) : string
+    +NumberToWords(number) : int
+  }
+
+  class ContractGeneratorService {
+    +GenerateContractText(car) : string
+    +NumberToWords(number) : int
+  }
+
+  class ApplicationDbContext {
+    «Persistance»
+  }
+
+  class Car {
+    «Entité domaine»
+  }
+
+  CarsController --> IContractGeneratorService : utilise
+  IContractGeneratorService <|.. ContractGeneratorService
+  ContractGeneratorService ..> Car
+  CarsController --> ApplicationDbContext
+
+  note bottom of ContractGeneratorService
+    **SRP respecté**
+    Le contrôleur n'assemble plus
+    le texte du contrat.
+  end note
+
+  note bottom of CarsController
+    **SRP partiel**
+    Le contrôleur garde encore :
+    CRUD, auth, upload, achat.
+  end note
+}
+
+package "Cible OCP (évolution possible)" #E3F2FD {
+
+  interface IContractGeneratorServiceTarget {
+    +GenerateContractText(car) : string
+  }
+
+  class ContractGeneratorServiceTarget {
+    «format texte — existant»
+    +GenerateContractText(car) : string
+  }
+
+  class PdfContractGeneratorService {
+    «nouveau format»
+    +GenerateContractText(car) : string
+  }
+
+  class CarsControllerTarget {
+    -_contractGenerator : IContractGeneratorServiceTarget
+    +DownloadContract()
+  }
+
+  IContractGeneratorServiceTarget <|.. ContractGeneratorServiceTarget
+  IContractGeneratorServiceTarget <|.. PdfContractGeneratorService
+  CarsControllerTarget --> IContractGeneratorServiceTarget
+
+  note right of PdfContractGeneratorService
+    **OCP**
+    Ajouter PDF sans modifier
+    CarsController ni le service texte.
+    Enregistrer l'implémentation
+    choisie dans Program.cs (DI).
+  end note
+}
+
+@enduml

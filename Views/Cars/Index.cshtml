@@ -1,0 +1,92 @@
+@model IEnumerable<CarMarketplace.Models.Car>
+@using Microsoft.AspNetCore.Identity
+@using CarMarketplace.Models
+@using CarMarketplace.Models.Enums
+@inject UserManager<ApplicationUser> UserManager
+@inject SignInManager<ApplicationUser> SignInManager
+
+@{
+    ViewData["Title"] = "Cars for Sale";
+    var currentUser = await UserManager.GetUserAsync(User);
+    var isAdmin = currentUser != null && await UserManager.IsInRoleAsync(currentUser, "Admin");
+}
+
+<h1>Cars for Sale</h1>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form asp-action="Index" method="get" class="row g-3">
+            <div class="col-md-3">
+                <input type="text" name="make" class="form-control" placeholder="Make" value="@ViewBag.Make">
+            </div>
+            <div class="col-md-2">
+                <input type="number" name="minPrice" class="form-control" placeholder="Min Price" value="@ViewBag.MinPrice">
+            </div>
+            <div class="col-md-2">
+                <input type="number" name="maxPrice" class="form-control" placeholder="Max Price" value="@ViewBag.MaxPrice">
+            </div>
+            <div class="col-md-2">
+                <input type="number" name="minYear" class="form-control" placeholder="Min Year" value="@ViewBag.MinYear">
+            </div>
+            <div class="col-md-2">
+                <input type="number" name="maxYear" class="form-control" placeholder="Max Year" value="@ViewBag.MaxYear">
+            </div>
+            <div class="col-md-1">
+                <button type="submit" class="btn btn-primary w-100">Filter</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<p>
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <a asp-action="Create" class="btn btn-success">Sell Your Car</a>
+    }
+    else
+    {
+        <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-primary">Login to Sell</a>
+    }
+</p>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @foreach (var item in Model)
+    {
+        <div class="col">
+            <div class="card h-100 @(item.IsFeatured ? "border-warning border-2" : "")">
+                @if (item.IsFeatured)
+                {
+                    <div class="position-absolute top-0 end-0 bg-warning text-dark px-2 py-1 fw-bold rounded-start">Featured</div>
+                }
+                
+                @{
+                    var mainImage = item.Images.FirstOrDefault(i => i.IsMainImage) ?? item.Images.FirstOrDefault();
+                    var imageUrl = mainImage?.ImageUrl ?? "https://placehold.co/600x400?text=No+Image";
+                }
+                <img src="@imageUrl" class="card-img-top" alt="@item.Make @item.Model" style="height: 200px; object-fit: cover;">
+                
+                <div class="card-body">
+                    <h5 class="card-title">@item.Year @item.Make @item.Model</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">@item.Price.ToString("C")</h6>
+                    <p class="card-text">
+                        <small class="text-muted">@item.Mileage?.ToString("N0") miles</small> <br />
+                        <span class="badge @(item.Status == CarStatus.Active ? "bg-success" : item.Status == CarStatus.Sold ? "bg-secondary" : "bg-danger")">
+                            @item.Status
+                        </span>
+                    </p>
+                </div>
+                <div class="card-footer d-flex justify-content-between align-items-center">
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">Details</a>
+                    
+                    @if (currentUser != null && (item.SellerId == currentUser.Id || isAdmin))
+                    {
+                        <div class="btn-group">
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-secondary btn-sm">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm">Delete</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

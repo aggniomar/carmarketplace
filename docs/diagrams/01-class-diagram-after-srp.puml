@@ -1,0 +1,113 @@
+@startuml CarMarketplace_ClassDiagram_AfterSRP
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+package "Modèle (Models)" {
+  enum CarStatus {
+    Active
+    Sold
+    Suspended
+  }
+
+  class IdentityUser {
+    +Id : string
+    +Email : string
+    +UserName : string
+  }
+
+  class ApplicationUser {
+    +FullName : string
+    +City : string
+    +ProfilePicture : string
+    +CarsForSale : ICollection~Car~
+    +CarsPurchased : ICollection~Car~
+  }
+
+  class Car {
+    +Id : int
+    +Make : string
+    +Model : string
+    +Year : int
+    +Price : decimal
+    +Status : CarStatus
+    +SellerId : string
+    +BuyerId : string?
+    +SoldDate : DateTime?
+    +Images : ICollection~CarImage~
+  }
+
+  class CarImage {
+    +Id : int
+    +ImageUrl : string
+    +IsMainImage : bool
+    +CarId : int
+  }
+
+  IdentityUser <|-- ApplicationUser
+  ApplicationUser "1" --> "*" Car : vend (SellerId)
+  ApplicationUser "0..1" --> "*" Car : achète (BuyerId)
+  Car "1" *-- "*" CarImage
+  Car --> CarStatus
+}
+
+package "Données (Data)" {
+  class ApplicationDbContext {
+    +Cars : DbSet~Car~
+    +CarImages : DbSet~CarImage~
+    +OnModelCreating()
+  }
+  ApplicationDbContext --> Car
+  ApplicationDbContext --> CarImage
+  ApplicationDbContext --> ApplicationUser
+}
+
+package "Services" <<refactor SRP>> {
+  interface IContractGeneratorService {
+    +GenerateContractText(car : Car) : string
+    +NumberToWords(number : int) : string
+  }
+
+  class ContractGeneratorService {
+    +GenerateContractText(car : Car) : string
+    +NumberToWords(number : int) : string
+  }
+
+  IContractGeneratorService <|.. ContractGeneratorService
+  ContractGeneratorService ..> Car : utilise
+}
+
+package "Présentation (Controllers)" {
+  class CarsController {
+    -_context : ApplicationDbContext
+    -_userManager : UserManager~ApplicationUser~
+    -_webHostEnvironment : IWebHostEnvironment
+    -_contractGenerator : IContractGeneratorService
+    +Index()
+    +Create()
+    +Edit()
+    +Delete()
+    +BuyCar(id)
+    +DownloadContract(id)
+    +Contract(id)
+  }
+
+  class AdminController {
+    -_context : ApplicationDbContext
+    +Index()
+    +ManageCars()
+    +ManageUsers()
+  }
+
+  class HomeController {
+    +Index()
+    +Privacy()
+    +Error()
+  }
+
+  CarsController ..> ApplicationDbContext
+  CarsController ..> IContractGeneratorService : délègue contrat
+  AdminController ..> ApplicationDbContext
+}
+
+@enduml

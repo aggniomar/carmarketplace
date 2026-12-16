@@ -1,0 +1,162 @@
+@model CarMarketplace.Models.Car
+
+@{
+    ViewData["Title"] = "Purchase Contract";
+    var soldDate = Model.SoldDate?.ToString("MMMM dd, yyyy") ?? "N/A";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1><i class="fas fa-file-contract"></i> Purchase Contract</h1>
+        <a asp-action="DownloadContract" asp-route-id="@Model.Id" class="btn btn-success">
+            <i class="fas fa-download"></i> Download Contract
+        </a>
+    </div>
+
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">USED CAR BILL OF SALE AND PURCHASE AGREEMENT</h4>
+        </div>
+        <div class="card-body" style="font-family: 'Courier New', monospace; white-space: pre-wrap; line-height: 1.8;">
+            <div class="contract-content">
+                <p><strong>Date:</strong> @soldDate</p>
+                
+                <hr/>
+                <h5 class="text-primary">SELLER INFORMATION:</h5>
+                <p>
+                    <strong>Name:</strong> @Model.Seller?.FullName<br/>
+                    <strong>Address:</strong> N/A<br/>
+                    <strong>City, State, ZIP:</strong> @Model.Seller?.City<br/>
+                    <strong>Phone:</strong> @Model.Seller?.PhoneNumber<br/>
+                    <strong>Email:</strong> @Model.Seller?.Email
+                </p>
+
+                <hr/>
+                <h5 class="text-success">BUYER INFORMATION:</h5>
+                <p>
+                    <strong>Name:</strong> @Model.Buyer?.FullName<br/>
+                    <strong>Address:</strong> N/A<br/>
+                    <strong>City, State, ZIP:</strong> @Model.Buyer?.City<br/>
+                    <strong>Phone:</strong> @Model.Buyer?.PhoneNumber<br/>
+                    <strong>Email:</strong> @Model.Buyer?.Email
+                </p>
+
+                <hr/>
+                <h5 class="text-info">VEHICLE DESCRIPTION:</h5>
+                <p>
+                    <strong>Year:</strong> @Model.Year<br/>
+                    <strong>Make:</strong> @Model.Make<br/>
+                    <strong>Model:</strong> @Model.Model<br/>
+                    <strong>VIN:</strong> N/A<br/>
+                    <strong>Odometer:</strong> @Model.Mileage?.ToString("N0") miles<br/>
+                    <strong>Color:</strong> N/A<br/>
+                    <strong>License Plate:</strong> N/A<br/>
+                    <strong>Body Style:</strong> N/A
+                </p>
+
+                <hr/>
+                <h5 class="text-danger">PURCHASE PRICE:</h5>
+                <p class="h4 text-danger">@Model.Price.ToString("C")</p>
+
+                <hr/>
+                <h5>PAYMENT METHOD:</h5>
+                <p>[✓] Online Transaction via CarMarketplace Platform</p>
+
+                <hr/>
+                <h5>CONDITION OF SALE:</h5>
+                <p>[✓] "AS IS" - No warranties, Buyer accepts vehicle in current condition</p>
+
+                <hr/>
+                <h5>SELLER'S REPRESENTATIONS:</h5>
+                <ol>
+                    <li>Seller is legal owner with right to sell</li>
+                    <li>Vehicle has clear title, no liens</li>
+                    <li>Odometer reading is accurate to the best of seller's knowledge</li>
+                    <li>Vehicle not salvaged, flooded, or rebuilt (unless disclosed)</li>
+                    <li>No known undisclosed safety issues</li>
+                </ol>
+
+                <hr/>
+                <h5>DISCLOSURES:</h5>
+                <p>
+                    <strong>Known defects or issues:</strong><br/>
+                    @(string.IsNullOrEmpty(Model.Description) ? "See vehicle description" : Model.Description)
+                </p>
+                <p><strong>Recent repairs:</strong> N/A</p>
+
+                <hr/>
+                <h5>TRANSFER OF OWNERSHIP:</h5>
+                <p>Seller will provide: signed title, registration, keys, service records</p>
+
+                <hr/>
+                <h5>BUYER'S RESPONSIBILITIES:</h5>
+                <ul>
+                    <li>Register vehicle within required timeframe per state law</li>
+                    <li>Obtain insurance coverage</li>
+                    <li>Pay all applicable taxes and fees</li>
+                </ul>
+
+                <hr/>
+                <h5>LIABILITY:</h5>
+                <p>Seller released from liability after sale completion</p>
+
+                <hr/>
+                <h5>DISPUTES:</h5>
+                <p>Governed by applicable state and federal laws</p>
+
+                <hr/>
+                <h5>ENTIRE AGREEMENT:</h5>
+                <p>This is the complete agreement between parties</p>
+
+                <hr/>
+                <p class="text-muted">
+                    <em>This contract was generated electronically via CarMarketplace platform.</em><br/>
+                    <em>Transaction completed on: @soldDate</em>
+                </p>
+
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <p>
+                            _____________________________<br/>
+                            <strong>Seller Signature</strong><br/>
+                            @Model.Seller?.FullName
+                        </p>
+                        <p>
+                            _____________________________<br/>
+                            <strong>Date:</strong> @soldDate
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <p>
+                            _____________________________<br/>
+                            <strong>Buyer Signature</strong><br/>
+                            @Model.Buyer?.FullName
+                        </p>
+                        <p>
+                            _____________________________<br/>
+                            <strong>Date:</strong> @soldDate
+                        </p>
+                    </div>
+                </div>
+
+                <hr/>
+                <p class="text-center">
+                    <strong>Contract Reference:</strong> CAR-@Model.Id.ToString("D6")<br/>
+                    <strong>Generated by:</strong> CarMarketplace System
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-action="BoughtCars" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Bought Cars
+        </a>
+        <a asp-action="MyListings" class="btn btn-secondary">
+            <i class="fas fa-list"></i> Back to My Listings
+        </a>
+        <a asp-action="DownloadContract" asp-route-id="@Model.Id" class="btn btn-success">
+            <i class="fas fa-download"></i> Download Contract
+        </a>
+    </div>
+</div>

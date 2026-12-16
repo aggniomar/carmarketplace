@@ -1,0 +1,124 @@
+@model IEnumerable<CarMarketplace.Models.Car>
+@using CarMarketplace.Models.Enums
+
+@{
+    ViewData["Title"] = "My Listings";
+}
+
+<h1>My Dashboard</h1>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">My Stats</h5>
+                <div class="d-flex justify-content-around text-center">
+                    <div>
+                        <h3>@Model.Count()</h3>
+                        <small class="text-muted">Total Cars</small>
+                    </div>
+                    <div>
+                        <h3>@Model.Count(c => c.Status == CarStatus.Active)</h3>
+                        <small class="text-success">Active</small>
+                    </div>
+                    <div>
+                        <h3>@Model.Count(c => c.Status == CarStatus.Sold)</h3>
+                        <small class="text-secondary">Sold</small>
+                    </div>
+                     <div>
+                        <h3>@Model.Count(c => c.Status == CarStatus.Suspended)</h3>
+                        <small class="text-danger">Suspended</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>My Cars for Sale</h3>
+    <a asp-action="Create" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i> Sell New Car
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        You haven't listed any cars yet. <a asp-action="Create">Get started!</a>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th style="width: 100px;">Image</th>
+                    <th>Vehicle</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Date Listed</th>
+                    <th>Buyer Info</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @{
+                                var mainImage = item.Images.FirstOrDefault(i => i.IsMainImage) ?? item.Images.FirstOrDefault();
+                                var imageUrl = mainImage?.ImageUrl ?? "https://placehold.co/100x75?text=No+Image";
+                            }
+                            <img src="@imageUrl" alt="Car" class="img-thumbnail" style="width: 80px; height: 60px; object-fit: cover;">
+                        </td>
+                        <td>
+                            <div class="fw-bold">@item.Year @item.Make @item.Model</div>
+                            <small class="text-muted">@item.Mileage?.ToString("N0") miles</small>
+                        </td>
+                        <td>@item.Price.ToString("C")</td>
+                        <td>
+                            <span class="badge @(item.Status == CarStatus.Active ? "bg-success" : item.Status == CarStatus.Sold ? "bg-secondary" : "bg-danger")">
+                                @item.Status
+                            </span>
+                        </td>
+                        <td>@item.CreatedDate.ToShortDateString()</td>
+                        <td>
+                            @if (item.Status == CarStatus.Sold && item.Buyer != null)
+                            {
+                                <div class="text-success">
+                                    <strong><i class="fas fa-user-check"></i> Sold to:</strong><br/>
+                                    <small>@item.Buyer.FullName</small><br/>
+                                    <small class="text-muted">@item.Buyer.Email</small><br/>
+                                    <small class="text-muted">On: @item.SoldDate?.ToShortDateString()</small>
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="text-muted">—</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="btn-group btn-group-sm" role="group">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-primary">View</a>
+                                @if (item.Status == CarStatus.Sold && item.Buyer != null)
+                                {
+                                    <a asp-action="Contract" asp-route-id="@item.Id" class="btn btn-outline-info" title="View Contract">
+                                        <i class="fas fa-file-contract"></i> Contract
+                                    </a>
+                                }
+                                @if (item.Status != CarStatus.Sold)
+                                {
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-secondary">Edit</a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger">Delete</a>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

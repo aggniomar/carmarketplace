@@ -1,0 +1,55 @@
+@model IEnumerable<CarMarketplace.Models.Car>
+@using CarMarketplace.Models.Enums
+
+@{
+    ViewData["Title"] = "Manage Cars";
+}
+
+<h1>Manage Cars</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Car</th>
+            <th>Seller</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Featured</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var car in Model)
+        {
+            <tr>
+                <td>@car.Year @car.Make @car.Model</td>
+                <td>@car.Seller?.Email</td>
+                <td>@car.Price.ToString("C")</td>
+                <td>
+                    <span class="badge @(car.Status == CarStatus.Active ? "bg-success" : car.Status == CarStatus.Sold ? "bg-secondary" : "bg-danger")">
+                        @car.Status
+                    </span>
+                </td>
+                <td>@(car.IsFeatured ? "Yes" : "No")</td>
+                <td>
+                    <div class="btn-group" role="group">
+                        <form asp-action="ToggleFeature" asp-route-id="@car.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm @(car.IsFeatured ? "btn-warning" : "btn-outline-warning")">
+                                @(car.IsFeatured ? "Unfeature" : "Feature")
+                            </button>
+                        </form>
+                        <form asp-action="SuspendCar" asp-route-id="@car.Id" method="post" class="d-inline ms-1">
+                            <button type="submit" class="btn btn-sm @(car.Status == CarStatus.Suspended ? "btn-success" : "btn-outline-danger")">
+                                @(car.Status == CarStatus.Suspended ? "Unsuspend" : "Suspend")
+                            </button>
+                        </form>
+                         <form asp-action="DeleteCar" asp-route-id="@car.Id" method="post" class="d-inline ms-1" onsubmit="return confirm('Delete this car?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a asp-action="Index" class="btn btn-secondary">Back to Dashboard</a>

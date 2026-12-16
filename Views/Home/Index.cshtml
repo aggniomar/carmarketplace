@@ -1,0 +1,141 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<section class="hero-section text-white py-5" style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7));">
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 text-center">
+                <h1 class="display-5 fw-bold">Your Journey Starts Here</h1>
+                <p class="lead mb-4">Find, Buy, or Sell Quality Used Cars with Confidence</p>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-4">
+                        <form action="/Cars" method="get" class="row g-3 align-items-end">
+                            <div class="col-12 col-md-4">
+                                <label class="form-label fw-semibold">Make</label>
+                                <select name="make" class="form-select">
+                                    <option value="">All Makes</option>
+                                    <option value="Toyota">Toyota</option>
+                                    <option value="Honda">Honda</option>
+                                    <option value="Ford">Ford</option>
+                                    <option value="BMW">BMW</option>
+                                    <option value="Mercedes">Mercedes</option>
+                                    <option value="Audi">Audi</option>
+                                    <option value="Nissan">Nissan</option>
+                                    <option value="Hyundai">Hyundai</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-5">
+                                <label class="form-label fw-semibold">Keyword</label>
+                                <input type="text" name="q" class="form-control" placeholder="Search by model, location, description..." />
+                            </div>
+                            <div class="col-12 col-md-3 d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-search me-2"></i> Search
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="d-flex flex-column flex-sm-row justify-content-center gap-2 mt-4">
+                            <a href="/Cars/Create" class="btn btn-success btn-lg">
+                                <i class="fas fa-plus-circle me-2"></i> Sell Your Car
+                            </a>
+                            <a href="#how-it-works" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-info-circle me-2"></i> How It Works
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Why Smart Buyers Choose Used Cars</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card car-card h-100 text-center p-3">
+                    <div class="card-icon mb-3">
+                        <i class="fas fa-chart-line fa-2x text-primary"></i>
+                    </div>
+                    <h5 class="fw-bold">Better Value</h5>
+                    <p class="text-muted mb-0">Get more car for your budget with lower depreciation.</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card car-card h-100 text-center p-3">
+                    <div class="card-icon mb-3">
+                        <i class="fas fa-shield-alt fa-2x text-primary"></i>
+                    </div>
+                    <h5 class="fw-bold">Lower Insurance</h5>
+                    <p class="text-muted mb-0">Used cars often come with lower insurance premiums.</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card car-card h-100 text-center p-3">
+                    <div class="card-icon mb-3">
+                        <i class="fas fa-search fa-2x text-primary"></i>
+                    </div>
+                    <h5 class="fw-bold">Proven Reliability</h5>
+                    <p class="text-muted mb-0">See real ownership history and reviews before you buy.</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card car-card h-100 text-center p-3">
+                    <div class="card-icon mb-3">
+                        <i class="fas fa-tags fa-2x text-primary"></i>
+                    </div>
+                    <h5 class="fw-bold">More Car for Money</h5>
+                    <p class="text-muted mb-0">Access higher trims and features for the same price.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="how-it-works" class="bg-dark text-white py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Buy &amp; Sell With Confidence</h2>
+        </div>
+
+        <div class="row g-4 text-center">
+            <div class="col-12 col-md-4">
+                <div class="trust-icon mb-3">
+                    <i class="fas fa-user-shield fa-3x"></i>
+                </div>
+                <h5 class="fw-bold">Verified Users</h5>
+                <p class="text-white-50 mb-0">Join a community built on trust and accountability.</p>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="trust-icon mb-3">
+                    <i class="fas fa-lock fa-3x"></i>
+                </div>
+                <h5 class="fw-bold">Secure Communication</h5>
+                <p class="text-white-50 mb-0">Connect with buyers and sellers confidently.</p>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="trust-icon mb-3">
+                    <i class="fas fa-handshake fa-3x"></i>
+                </div>
+                <h5 class="fw-bold">Transaction Guidance</h5>
+                <p class="text-white-50 mb-0">Helpful steps to keep the process smooth and clear.</p>
+            </div>
+        </div>
+
+        <div class="d-flex flex-column flex-sm-row justify-content-center gap-2 mt-5">
+            <a href="/Account/Register" class="btn btn-primary btn-lg">Sign Up Free</a>
+            <a href="/Cars" class="btn btn-outline-light btn-lg">Browse Cars</a>
+        </div>
+    </div>
+</section>
